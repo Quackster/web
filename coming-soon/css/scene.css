@@ -1,0 +1,141 @@
+/* The dusk backdrop: the loading screen's own sky, hills, boardwalk, moon and clouds, sitting fixed
+   behind the content. js/scene.js fills the <svg> with the same rectangles the engine's
+   LoaderArtBackdrop draws; everything that moves lives here so reduced-motion can switch it off. */
+
+html {
+  background: var(--sky-0);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The scene owns the whole window and never scrolls with the page, so the inn stays at dusk while
+   the panels above it move. */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* Sky stops mapped onto the viewport height the way skyPos maps them onto the 540 tall art. */
+  background-image: linear-gradient(
+    to bottom,
+    var(--sky-0) 0%,
+    var(--sky-1) 18%,
+    var(--sky-2) 32%,
+    var(--sky-3) 45%,
+    var(--sky-4) 55%,
+    var(--sky-5) 63%,
+    var(--sky-6) 69%,
+    var(--sky-7) 73%,
+    var(--sky-7) 100%
+  );
+}
+
+/* Anchored bottom-centre and sliced, so the boardwalk always meets the bottom edge of the window
+   and the hills keep their proportions whatever shape the window is. */
+.scene__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  shape-rendering: crispEdges;
+}
+
+/* A last bloom of dusk light along the horizon, which the art's hills then stand in front of. */
+.scene__glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  background: radial-gradient(
+    120% 100% at 50% 100%,
+    rgba(212, 110, 100, 0.32) 0%,
+    rgba(172, 80, 106, 0.18) 38%,
+    rgba(8, 10, 32, 0) 72%
+  );
+}
+
+/* The art is 960x540, so on a short window the hills would crowd the text. This dims the scene a
+   little and lifts the middle, keeping the panels readable without hiding the view. */
+.scene__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(115% 78% at 50% 46%, rgba(10, 8, 22, 0.5) 0%, rgba(10, 8, 22, 0.18) 55%, rgba(10, 8, 22, 0.46) 100%);
+}
+
+/* Stars blink on and off rather than fading, as the engine's signSparkle/star test does: a star is
+   either drawn this frame or it is not. js/scene.js gives each one its own duration and delay. */
+.star {
+  animation: star-blink var(--star-dur, 4s) steps(1, end) infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+@keyframes star-blink {
+  0%,
+  82% {
+    opacity: 1;
+  }
+  83%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Clouds travel the width of the art and start again off its left edge, at the same three speeds as
+   the backdrop's t * 5.5, t * 3.4 and t * 7.0. js/scene.js gives each cloud its own duration. */
+.cloud {
+  animation: cloud-drift 200s linear infinite;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(1120px);
+  }
+}
+
+/* The shooting star is up for only a moment of its 6.5 second round, exactly as the backdrop keeps
+   it for 0.65 of each 6.5 second cycle, crossing 200x72 of the art while it is. */
+.shooting {
+  animation: shooting 6.5s linear infinite;
+  animation-delay: -2.4s;
+}
+
+@keyframes shooting {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  10% {
+    transform: translate(200px, 72px);
+    opacity: 1;
+  }
+  10.01%,
+  100% {
+    transform: translate(200px, 72px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .cloud,
+  .shooting {
+    animation: none;
+  }
+
+  .shooting {
+    opacity: 0;
+  }
+}

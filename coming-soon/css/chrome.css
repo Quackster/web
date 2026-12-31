@@ -1,0 +1,115 @@
+/* The two faces this page wears, both taken from the app: the sunk credit plate the about window uses
+   for a line that is not a control, and the loading screen's plate with its gold bar, rebuilt from
+   the loading screen's own SplashRender. */
+
+a:focus-visible {
+  outline: 2px solid var(--cyan-pale);
+  outline-offset: 2px;
+}
+
+/* A line of text that is a credit rather than a control, sunk like the panels sink their lists. */
+.plate-sunk {
+  background-color: var(--well);
+  border: 1px solid var(--deep);
+  box-shadow:
+    inset 0 2px 0 var(--well-dark),
+    inset 0 -2px 0 var(--bevel);
+}
+
+/* The loading screen's plate, with its recessed trough and the gold bar filling it: lit along the
+   top four rows, shaded along the bottom three, a bright tip at the leading end, twelve notches
+   cut across the filled part and a three pixel shimmer that runs the filled part and is cut off at
+   its leading end, never drawn over the empty trough behind it. */
+.plate {
+  position: relative;
+  box-sizing: border-box;
+  width: min(var(--plate-w), 100%);
+  height: var(--plate-h);
+  margin: 0 auto;
+  background-color: var(--plate);
+  border: 2px solid var(--plate-edge);
+  box-shadow:
+    4px 4px 0 var(--plate-shadow),
+    inset 0 1px 0 var(--plate-lit);
+}
+
+.plate__well {
+  position: absolute;
+  top: 19px;
+  left: var(--bar-inset);
+  right: var(--bar-inset);
+  height: var(--bar-h);
+  overflow: hidden;
+  background-color: var(--plate-well);
+  box-shadow: 0 0 0 2px var(--plate-edge);
+}
+
+.plate__fill {
+  position: relative;
+  height: 100%;
+  width: calc(var(--progress, 0.03) * 100%);
+  overflow: hidden;
+  background-color: var(--gold-body);
+  box-shadow:
+    inset 0 4px 0 var(--gold),
+    inset 0 -3px 0 var(--gold-shade);
+}
+
+.plate__tip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--gold-tip);
+}
+
+.plate__notches {
+  position: absolute;
+  inset: 1px 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0 calc(var(--notch-px, 28px) - 2px),
+    var(--gold-notch) calc(var(--notch-px, 28px) - 2px) var(--notch-px, 28px)
+  );
+}
+
+/* The shimmer crosses the bar at the loading screen's 90 units a second, starting again off the left
+   end. js/coming-soon.js sets the span to the bar's own width plus the 40 the engine lets it run on
+   past the end, so the speed holds whatever width the plate is drawn at. */
+.plate__sweep {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  width: 3px;
+  background-color: var(--gold-sweep);
+  animation: plate-sweep var(--sweep-dur, 4.2s) steps(60, end) infinite;
+}
+
+@keyframes plate-sweep {
+  from {
+    transform: translateX(-20px);
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    transform: translateX(var(--sweep-span, 380px));
+    opacity: 0;
+  }
+}
+
+::selection {
+  background-color: var(--warm);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate__sweep {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,110 @@
+/* The Pixel Inn palette, taken from the two places that decide how the app looks:
+   packs/pi_interface/src/iface/view/UiTheme.java (every window, button and row) and
+   packs/pi_client/src/client/view/SplashView.java (the loading screen's sign, plate and gold bar).
+   Names match the Java fields they come from so a colour can be traced back to the source, and only
+   the entries this page actually draws are listed here — UiTheme.java is the app's full set. */
+
+:root {
+  /* Surfaces, darkest to lightest, with the two bevel bands that frame them: the sunk plate is darker
+     than the dusk it sits on, and carries one lit band along the inside of its bottom edge. */
+  --ink: #0a0816;
+  --well: #151129;
+  --well-dark: #110e22;
+  --deep: #0d0a1c;
+  --bevel: #7262ae;
+
+  /* The dark the emblem's windows are cut from. */
+  --button: #241c44;
+
+  /* Text. */
+  --cream: #ffe8c8;
+  --pale: #fff6e0;
+  --muted: #a79cd0;
+
+  /* Brand amber: window titles, the selected bar button, the selected room, menu hover. */
+  --warm: #f29a14;
+  --warm-light: #ffcc45;
+  --warm-pale: #ffe7a3;
+  --warm-deep: #a85a0c;
+  --warm-edge: #6e3404;
+
+  /* Navigator blue, which the footer link and the emblem's windows wear. */
+  --cyan: #78d7f0;
+  --cyan-pale: #cdeff9;
+  --blue-deep: #1c5fa3;
+
+  /* Pixel art. */
+  --door: #5a2a55;
+  --wall: #8c6f55;
+  --wall-shade: #d9c6a4;
+  --wall-lit: #e8d2ae;
+
+  /* The loading screen's sign: PIXEL in cream, INN in gold, both stepped down through a plum
+     edge onto an ink shadow, hung from posts with a gem between them. */
+  --sign-shadow: #120b26;
+  --sign-edge: #5a2a55;
+  --sign-pixel: #ffe8c8;
+  --sign-inn: #ffcc45;
+  --sign-spark: #fff6e0;
+  --sign-post: #7a3d5e;
+  --sign-rail: #8c5b70;
+
+  /* The loading screen's plate and the gold bar sunk into it. */
+  --plate: #201a34;
+  --plate-shadow: #0b091a;
+  --plate-edge: #4a4070;
+  --plate-lit: #5c4f8c;
+  --plate-well: #141026;
+  --gold: #ffcc45;
+  --gold-body: #f29a14;
+  --gold-shade: #b86a12;
+  --gold-tip: #fff1c6;
+  --gold-notch: #9c5a12;
+  --gold-sweep: #ffe08a;
+
+  /* The dusk the loading screen stands in, top of the sky down to the horizon
+     (LoaderArt's skyStops), then the hills, the ground bands and the boardwalk planks. */
+  --sky-0: #080a20;
+  --sky-1: #10113a;
+  --sky-2: #1c1a4c;
+  --sky-3: #33225e;
+  --sky-4: #522d69;
+  --sky-5: #7c3c6d;
+  --sky-6: #ac506a;
+  --sky-7: #d46e64;
+  --hill-far: #3a2b5c;
+  --hill-mid: #2c2350;
+  --hill-near: #231d45;
+  --pine-dark: #23284a;
+  --pine-light: #333a60;
+  --pine-trunk: #2a2444;
+  --house-body: #241e47;
+  --house-roof: #1c183a;
+  --house-window: #ffc96b;
+  --house-window-dim: #6b4e6c;
+  --ground-0: #1b3a42;
+  --ground-1: #17313a;
+  --ground-2: #122932;
+  --ground-lip: #2a5355;
+  --plank-edge: #7e5759;
+  --plank-face-a: #b9866f;
+  --plank-face-b: #c18f74;
+  --plank-seam: #94665f;
+  --moon: #fff6dc;
+  --moon-crater: #e8d2a4;
+  --moon-lit: #fffbe8;
+
+  /* Measures. The plate and its bar are the loading screen's own numbers, in its 960x540 space. */
+  --plate-w: 380px;
+  --plate-h: 52px;
+  --bar-inset: 20px;
+  --bar-h: 14px;
+
+  /* The engine draws with a 12x20 bitmap font, so everything here is uppercase and hard-edged.
+     A real pixel face is used when the machine has one installed; the monospace stack keeps the
+     same square rhythm when it does not. */
+  --font-pixel: "Press Start 2P", "Silkscreen", "Pixelify Sans", "Departure Mono",
+    ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --font-body: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono",
+    monospace;
+}

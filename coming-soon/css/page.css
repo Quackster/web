@@ -1,0 +1,276 @@
+/* The page itself: the Pixel Inn sign from the loading screen at the top of it, the news, the gold
+   bar it is all measured against, and the footer credit the about window carries. */
+
+.page {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(16px, 3vh, 26px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vh, 34px) 16px clamp(20px, 4vh, 34px);
+}
+
+/* The sign, hung across the top of the dusk exactly as the splash hangs it: PIXEL in cream, INN in
+   gold, each stepped twice onto an ink shadow. The steps are in em so they scale with the word. */
+.sign {
+  position: relative;
+  width: 100%;
+  text-align: center;
+}
+
+.sign__line {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(30px, 11vw, 68px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sign__words {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  text-shadow:
+    0.1em 0.1em 0 var(--sign-shadow),
+    0.045em 0.045em 0 var(--sign-edge);
+}
+
+.sign__pixel {
+  color: var(--sign-pixel);
+}
+
+.sign__inn {
+  color: var(--sign-inn);
+}
+
+/* A bulb at each end of the sign, drawn as a cross of pixels and blinking on and off rather than
+   fading, so it reads as a twinkling bulb. */
+.spark {
+  position: absolute;
+  width: 0.16em;
+  height: 0.16em;
+  background-color: var(--sign-spark);
+  clip-path: polygon(
+    25% 0,
+    75% 0,
+    75% 25%,
+    100% 25%,
+    100% 75%,
+    75% 75%,
+    75% 100%,
+    25% 100%,
+    25% 75%,
+    0 75%,
+    0 25%,
+    25% 25%
+  );
+  animation: spark 2.7s steps(1, end) infinite;
+}
+
+.spark--left {
+  left: -0.32em;
+  top: 0.06em;
+}
+
+.spark--right {
+  right: 0.24em;
+  top: 0.5em;
+  animation-delay: -1.35s;
+}
+
+@keyframes spark {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The board the sign hangs from: two posts and two rails meeting a gem in the middle. */
+.sign__rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: min(320px, 78%);
+  height: 12px;
+  margin: 14px auto 0;
+}
+
+.sign__rail .rail__post {
+  flex: none;
+  width: 14px;
+  height: 4px;
+  background-color: var(--sign-post);
+}
+
+.sign__rail .rail__seg {
+  flex: 1 1 auto;
+  max-width: 142px;
+  height: 2px;
+  background-color: var(--sign-rail);
+}
+
+.sign__rail .rail__gem {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background-color: var(--sign-post);
+}
+
+.sign__rail .rail__gem::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background-color: var(--sign-inn);
+}
+
+.sign__rail .rail__gem::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background-color: var(--warm-pale);
+}
+
+.news {
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 2.4vh, 20px);
+  width: 100%;
+  text-align: center;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(17px, 5.2vw, 30px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warm-light);
+  text-shadow:
+    0.08em 0.08em 0 var(--sign-shadow),
+    0.035em 0.035em 0 var(--warm-edge);
+}
+
+.copy {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(13px, 1.6vw, 15px);
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+
+.copy strong {
+  color: var(--pale);
+  font-weight: 400;
+}
+
+/* The plate with the gold bar in it, standing where it stands on the loading screen. */
+.progress {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.progress__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-pixel);
+  font-size: clamp(10px, 1.5vw, 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.progress__figure {
+  color: var(--gold);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: min(520px, 100%);
+  box-sizing: border-box;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.foot__emblem {
+  flex: none;
+  width: 40px;
+  height: 34px;
+}
+
+.foot__lines {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.foot__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.foot__lead {
+  color: var(--muted);
+}
+
+.foot__value {
+  color: var(--cream);
+}
+
+.foot__link {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 2px solid var(--blue-deep);
+}
+
+.foot__link:hover {
+  color: var(--cyan-pale);
+  border-bottom-color: var(--cyan);
+}
+
+.foot__value--engine {
+  color: var(--warm-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark {
+    animation: none;
+  }
+}

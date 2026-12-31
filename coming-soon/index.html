@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Pixel Inn is still being built. The sign is hung, the rooms are furnished and the bar is lit — the doors are not open yet."
+    />
+    <meta name="theme-color" content="#141220" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Pixel Inn — Coming Soon</title>
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/scene.css" />
+    <link rel="stylesheet" href="./css/chrome.css" />
+    <link rel="stylesheet" href="./css/page.css" />
+  </head>
+  <body>
+    <!-- The dusk the loading screen stands in: js/scene.js fills this with the same rectangles the
+         engine's backdrop draws, over the sky gradient in css/scene.css. -->
+    <div class="scene" aria-hidden="true">
+      <div class="scene__glow"></div>
+      <svg id="scene-art" class="scene__art" viewBox="0 0 960 540" preserveAspectRatio="xMidYMax slice"></svg>
+      <div class="scene__veil"></div>
+    </div>
+
+    <main class="page">
+      <header class="sign">
+        <h1 class="sign__line">
+          <span class="sign__words">
+            <span class="spark spark--left" aria-hidden="true"></span>
+            <span class="sign__pixel">Pixel</span>
+            <span class="sign__inn">Inn</span>
+            <span class="spark spark--right" aria-hidden="true"></span>
+          </span>
+        </h1>
+        <div class="sign__rail" aria-hidden="true">
+          <span class="rail__post"></span>
+          <span class="rail__seg"></span>
+          <span class="rail__gem"></span>
+          <span class="rail__seg"></span>
+          <span class="rail__post"></span>
+        </div>
+      </header>
+
+      <section class="news">
+        <p class="headline">Coming soon</p>
+        <p class="copy">
+          A hotel you can walk into, drawn one pixel at a time and packed into a browser. The
+          <strong>rooms are furnished</strong>, the <strong>bar is lit</strong> and the sign is
+          already hung — what is left is the day we open.
+        </p>
+
+        <div class="progress">
+          <p class="progress__label">
+            <span>Building the lodge</span>
+            <span class="progress__figure" data-progress-figure>68%</span>
+          </p>
+          <div
+            class="plate"
+            role="progressbar"
+            aria-label="How far the build has got"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="68"
+            data-progress="0.68"
+            data-crawl-seconds="90"
+          >
+            <div class="plate__well" style="--progress: 0.68">
+              <div class="plate__fill">
+                <span class="plate__notches"></span>
+                <span class="plate__tip"></span>
+                <span class="plate__sweep"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot plate-sunk">
+        <svg class="foot__emblem" viewBox="0 0 40 34" role="img" aria-label="The Pixel Inn emblem">
+          <g shape-rendering="crispEdges">
+            <rect x="16" y="0" width="8" height="4" fill="var(--warm-pale)" />
+            <rect x="12" y="4" width="8" height="4" fill="var(--warm-light)" />
+            <rect x="20" y="4" width="8" height="4" fill="var(--warm)" />
+            <rect x="8" y="8" width="12" height="4" fill="var(--warm-light)" />
+            <rect x="20" y="8" width="12" height="4" fill="var(--warm)" />
+            <rect x="4" y="12" width="16" height="4" fill="var(--warm-light)" />
+            <rect x="20" y="12" width="16" height="4" fill="var(--warm)" />
+            <rect x="0" y="16" width="20" height="4" fill="var(--warm-light)" />
+            <rect x="20" y="16" width="20" height="4" fill="var(--warm)" />
+            <rect x="12" y="4" width="2" height="4" fill="var(--warm-deep)" />
+            <rect x="26" y="4" width="2" height="4" fill="var(--warm-edge)" />
+            <rect x="8" y="8" width="2" height="4" fill="var(--warm-deep)" />
+            <rect x="30" y="8" width="2" height="4" fill="var(--warm-edge)" />
+            <rect x="4" y="12" width="2" height="4" fill="var(--warm-deep)" />
+            <rect x="34" y="12" width="2" height="4" fill="var(--warm-edge)" />
+            <rect x="0" y="16" width="2" height="4" fill="var(--warm-deep)" />
+            <rect x="38" y="16" width="2" height="4" fill="var(--warm-edge)" />
+            <rect x="0" y="20" width="40" height="2" fill="var(--warm-edge)" />
+            <rect x="6" y="22" width="28" height="11" fill="var(--cream)" />
+            <rect x="6" y="22" width="2" height="11" fill="var(--wall-shade)" />
+            <rect x="32" y="22" width="2" height="11" fill="var(--wall-lit)" />
+            <rect x="6" y="22" width="28" height="2" fill="var(--wall)" />
+            <rect x="6" y="32" width="28" height="2" fill="var(--ink)" />
+            <rect x="9" y="25" width="5" height="5" fill="var(--button)" />
+            <rect x="10" y="26" width="3" height="3" fill="var(--cyan)" />
+            <rect x="10" y="26" width="3" height="1" fill="var(--cyan-pale)" />
+            <rect x="26" y="25" width="5" height="5" fill="var(--button)" />
+            <rect x="27" y="26" width="3" height="3" fill="var(--cyan)" />
+            <rect x="27" y="26" width="3" height="1" fill="var(--cyan-pale)" />
+            <rect x="17" y="25" width="6" height="9" fill="var(--door)" />
+            <rect x="18" y="26" width="4" height="8" fill="var(--warm-edge)" />
+            <rect x="21" y="29" width="2" height="2" fill="var(--warm-light)" />
+          </g>
+        </svg>
+        <div class="foot__lines">
+          <p class="foot__row">
+            <span class="foot__lead">Powered by</span>
+            <span class="foot__value foot__value--engine">Apollo Engine</span>
+          </p>
+          <p class="foot__row">
+            <span class="foot__lead">Written by</span>
+            <span class="foot__value">Quackster</span>
+          </p>
+          <p class="foot__row">
+            <a class="foot__link" href="https://alexfromau.net">alexfromau.net</a>
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <script src="./js/scene.js" defer></script>
+    <script src="./js/coming-soon.js" defer></script>
+  </body>
+</html>
